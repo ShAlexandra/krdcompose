@@ -33,6 +33,7 @@ import ru.redbyte.krdcompose.screens.dataSlider.DataSliderScreen
 import ru.redbyte.krdcompose.screens.hanoi.HanoiGameScreen
 import ru.redbyte.krdcompose.screens.kepler.KeplerScreen
 import ru.redbyte.krdcompose.screens.mandelbrot.MandelbrotBackgroundScreen
+import ru.redbyte.krdcompose.screens.nonogram.NonogramApp
 import ru.redbyte.krdcompose.screens.numberSystem.NumberSystemScreen
 import ru.redbyte.krdcompose.screens.pascalTriangle.PascalTriangleScreen
 import ru.redbyte.krdcompose.screens.pythagoras.PythagorasTreeScreen
@@ -76,6 +77,7 @@ class MainActivity : ComponentActivity() {
             composable("sudokuGameScreen") { SudokuApp() }
             composable("keplerOrbitScreen") { KeplerScreen() }
             composable("mandelbrotBackgroundScreen") { MandelbrotBackgroundScreen() }
+            composable("nonogramGameScreen") { NonogramApp() }
         }
     }
 }
@@ -93,6 +95,7 @@ fun MainScreen(navController: NavController) {
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        val spacer = 8.dp
         Text("Открыть экран:")
         Button(
             modifier = Modifier.fillMaxWidth(),
@@ -101,61 +104,61 @@ fun MainScreen(navController: NavController) {
             }) {
             Text("Data Slider")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("sapperScreen") }) {
             Text("Сапер")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("pascalTriangleScreen") }) {
             Text("Треугольник Паскаля")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("numberSystemScreen") }) {
             Text("Системы счисления")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("snakeGameScreen") }) {
             Text("Змейка")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("chessScreen") }) {
             Text("Шахматы")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("wheelScreen") }) {
             Text("Колесо фортуны")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("hanoiGameScreen") }) {
             Text("Ханойские башни")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("pythagorasTreeScreen") }) {
             Text("Дерево Пифагора")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("raceScreen") }) {
             Text("Гонки")
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(spacer))
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("sudokuGameScreen") }) {
@@ -174,6 +177,14 @@ fun MainScreen(navController: NavController) {
             modifier = Modifier.fillMaxWidth(),
             onClick = { navController.navigate("mandelbrotBackgroundScreen") }) {
             Text("Множество Мандельброта")
+        }
+
+        Spacer(Modifier.height(12.dp))
+        Button(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {navController.navigate("nonogramGameScreen")}
+        ) {
+            Text("Nonogram")
         }
 
     }
